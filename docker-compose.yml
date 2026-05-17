@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  curl-cffi-fastapi:
+    build: .
+    container_name: curl-cffi-fastapi
+    restart: always
+    # Порт наружу пробрасывать НЕ нужно, если запросы идут только из n8n
+    # но можно раскомментировать для отладки:
+    # ports:
+    #   - "8000:8000"
+    networks:
+      - gateway-net
+
+networks:
+  gateway-net:
+    external: true
