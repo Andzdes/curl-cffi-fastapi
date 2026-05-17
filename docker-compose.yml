@@ -5,13 +5,19 @@ services:
     build: .
     container_name: curl-cffi-fastapi
     restart: always
-    # Порт наружу пробрасывать НЕ нужно, если запросы идут только из n8n
-    # но можно раскомментировать для отладки:
+    
+    # Exposing ports is NOT required if requested by services in the same Docker network (like n8n).
+    # Uncomment if you need to access it directly from the host.
     # ports:
     #   - "8000:8000"
+    
+    # Change 'gateway-net' to the name of your shared external network.
+    # If you don't use external networks, you can remove the 'networks' block entirely.
     networks:
       - gateway-net
 
 networks:
   gateway-net:
+    # external: true means this network is managed outside this compose file.
+    # Replace 'gateway-net' with your proxy/n8n network name.
     external: true
